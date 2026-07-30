@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coffee Mich</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-top">
+            <nav class="main-nav" aria-label="Menú principal">
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="gallery.html">Más</a></li>
+                    <li><a href="contact.html">Contacto</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="hero-content" id="home">
+            <a class="logo-center" href="index.html">
+                <img src="imagenes/ChatGPT Image 9 jul 2026, 08_10_35.png" alt="Logo Coffee Mich">
+            </a>
+            <span>Bienvenidos a Café Mich</span>
+        </div>
+
+        <section class="maqueta" id="maqueta">
+            <div class="section-header">
+                <h2>Maqueta</h2>
+                <p>Espacio de maqueta: reemplaza estos marcadores por tus imágenes e información.</p>
+            </div>
+
+            <div class="placeholder-grid">
+                <figure class="placeholder-card">
+                    <img src="imagenes/imagen 1.jpg" alt="Café 1">
+                    
+                </figure>
+                <figure class="placeholder-card">
+                    <img src="imagenes/imagen 2.jpg" alt="Café 2">
+                    
+                </figure>
+                <figure class="placeholder-card">
+                    <img src="imagenes/imagen 3.jpg" alt="Café 3">
+
+                </figure>
+            </div>
+
+            <div class="contact-preview">
+                <h3>Contacto (maqueta)</h3>
+                <p><strong>Dirección:</strong> Tu dirección aquí</p>
+                <p><strong>Teléfono:</strong> +56 9 1234 5678</p>
+                <p><strong>Redes:</strong> @tu_cuenta</p>
+                <p><a href="gallery.html">Ir a Galería</a> · <a href="contact.html">Página de Contacto</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Coffee Mich. Crea tus mejores momentos con una taza perfecta y un ambiente acogedor.</p>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelectorAll('.card-video').forEach(function(v){
+                // asegurar propiedades
+                v.controls = false;
+                v.muted = true;
+                v.autoplay = true;
+                v.loop = true;
+
+                // evitar pausa: si se pausa, volver a reproducir
+                v.addEventListener('pause', function(){ try{ v.play(); }catch(e){} });
+
+                // bloquear menú contextual y clicks que intenten pausar
+                v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+                v.addEventListener('click', function(e){ if (v.paused) try{ v.play(); }catch(e){}; e.preventDefault(); });
+
+                // intentar iniciar reproducción en caso de que el autoplay falle
+                try{ v.play(); }catch(e){}
+            });
+
+            // prevenir pausa por espacio cuando la página tiene foco
+            document.addEventListener('keydown', function(e){ if (e.code === 'Space') e.preventDefault(); });
+        });
+    </script>
+</body>
+</html>

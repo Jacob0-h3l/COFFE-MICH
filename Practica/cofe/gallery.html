@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galería - Coffee Mich</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-top">
+            <a class="logo-cat" href="index.html">
+                <img src="imagenes/ChatGPT Image 9 jul 2026, 08_10_35.png" alt="Logo Coffee Mich">
+                <span class="logo-text">Coffee mich</span>
+            </a>
+        </div>
+        <div class="hero-content">
+            <h1>Menú</h1>
+            <p>Deleitate con nuestr menu</p>
+        </div>
+    </header>
+    <main>
+        <section class="gallery">
+            <div class="gallery-feature-row">
+                <figure class="card card-large">
+                   <video class="card-video video1" playsinline muted autoplay loop>
+                       <source src="videos/Menú.mp4" type="video/mp4">
+                   </video>
+                   <figcaption>
+                       <h3>Menú</h3>
+                       <p>Presentación grande del menú, ubicada arriba de los demás videos.</p>
+                   </figcaption>
+                </figure>
+
+                <figure class="card card-large">
+                   <video class="card-video video1" playsinline muted autoplay loop>
+                       <source src="videos/Menú2.mp4" type="video/mp4">
+                   </video>
+                   <figcaption>
+                       <h3>Descripcion</h3>
+                       <p>Descripción de nuestros cafés.</p>
+                   </figcaption>
+                </figure>
+            </div>
+            <div class="gallery-grid">
+                <figure class="card">
+                   <video class="card-video" playsinline muted autoplay loop>
+                       <source src="videos/anuncio.mp4" type="video/mp4">
+                   </video>
+                   <figcaption>
+                       <h3>Anuncio</h3>
+                       <p>conoce las novedades de Coffee Mich.</p>
+                   </figcaption>
+                </figure>
+
+                <figure class="card">
+                    <img src="imagenes/descarga 1.jpg" alt="Descarga 2" />
+                    <figcaption>
+                        <h3>Michis</h3>
+                        <p>Para los amantes de los gatos</p>
+                    </figcaption>
+                </figure>
+
+                <figure class="card">
+                   <video class="card-video" playsinline muted autoplay loop>
+                       <source src="videos/WhatsApp Video 2026-07-29 at 11.09.42 AM.mp4" type="video/mp4">
+                   </video>
+                   <figcaption>
+                       <h3>!lleva tu galleta¡</h3>
+                       <p>Disfruta de una taza caliente y una gran creatividad.</p>
+                   </figcaption>
+                </figure>
+
+                <figure class="card">
+                    <img src="imagenes/primero.jpeg" alt="Postre y café" />
+                </figure>
+            </div>
+
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function(){
+            document.querySelectorAll('.card-video').forEach(function(v){
+                v.controls = false; v.muted = true; v.autoplay = true; v.loop = true;
+                // Si el video está en la fila destacada, reproducir más lento para que dure más
+                if (v.closest && v.closest('.gallery-feature-row')) {
+                    try { v.playbackRate = 0.7; } catch(e){}
+                } else {
+                    // Si es el anuncio, acelerarlo para que dure menos
+                    try {
+                        var srcEl = v.querySelector ? v.querySelector('source') : null;
+                        var src = srcEl ? srcEl.getAttribute('src') : (v.currentSrc || '');
+                        if (/anuncio/i.test(src)) {
+                            v.playbackRate = 1.6; // más rápido -> duración más corta
+                        }
+                    } catch(e){}
+                }
+                v.addEventListener('pause', function(){ try{ v.play(); }catch(e){} });
+                v.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+                v.addEventListener('click', function(e){ if (v.paused) try{ v.play(); }catch(e){}; e.preventDefault(); });
+                try{ v.play(); }catch(e){}
+            });
+        });
+    </script>
+</body>
+</html>
